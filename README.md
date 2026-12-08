@@ -45,7 +45,7 @@ PLL MODE ..................... NORMAL 2 MODE
   2. The first host→GPS line that starts with `TRIGGER_PREFIX`
      (`$PFEC,GPint,ZDA00`) is **not** passed on. In its place the bridge sends
      `$XXZDA,hhmmss,DD,MM,YYYY,zh,zm`, using the stored time (advanced by the
-     time elapsed since it was read) and a fixed date (default `01,12,2026`).
+     time elapsed since it was read) and a fixed date (default `01,12,2024`).
   3. The flag is set. From then on every line passes both ways unchanged.
 - **Repeat after every reset.** The flag lives in normal RAM, so power-up,
   watchdog reset, panic, `esp_restart()` and brownout all clear it, and the date
