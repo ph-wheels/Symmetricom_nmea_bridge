@@ -1,0 +1,27 @@
+# ---- Keep UART0 / UART1 clean: only NMEA data on GPIO20/21 and GPIO6/7 ----
+# All log / panic output goes to the native USB port (GPIO18/19),
+# never to UART0. No secondary console on UART.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# 2nd-stage bootloader prints nothing
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
+
+# Task watchdog: a task that hangs for 5 s causes panic -> reboot
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5
+CONFIG_ESP_TASK_WDT_PANIC=y
+
+# Interrupt watchdog (catches a stuck ISR)
+CONFIG_ESP_INT_WDT=y
+CONFIG_ESP_INT_WDT_TIMEOUT_MS=300
+
+# Reboot after a panic
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+
+CONFIG_FREERTOS_HZ=1000
+
+# The ROM bootloader still prints ~10 lines at 115200 on UART0 TX at every
+# reset. Only an eFuse can stop that (PERMANENT, one-way):
+# CONFIG_BOOT_ROM_LOG_ALWAYS_OFF=y
