@@ -45,7 +45,7 @@ PLL MODE ..................... NORMAL 2 MODE
   2. The first host→GPS line that starts with `TRIGGER_PREFIX`
      (`$PFEC,GPint,ZDA00`) is **not** passed on. In its place the bridge sends
      `$XXZDA,hhmmss,DD,MM,YYYY,zh,zm`, using the stored time (advanced by the
-     time elapsed since it was read) and a fixed date (default `01,12,2024`).
+     time elapsed since it was read) and a fixed date (default `01,12,2026`).
   3. The flag is set. From then on every line passes both ways unchanged.
 - **Repeat after every reset.** The flag lives in normal RAM, so power-up,
   watchdog reset, panic, `esp_restart()` and brownout all clear it, and the date
@@ -97,6 +97,31 @@ Date, time and zone must be set together.
   ```
   internal 5V ──►|── board 5V pin        (GND stays common)
   ```
+## Howto make the needed mods
+
+- Carefully remove the GT-8031F module, print traces are fragile ! Bent the pins 3 & 4
+  sideways, make sure they don't touch anything, then solder wire to pin 3 & 4, route
+  these wire through corner gaps of the tin can opposite site of the antenna cable.
+- Place some small pieces of tape (capton) beside the 10 pin pcb connector.
+- Mount the GT-8031F module in the pcb connect slightly higher than it originally
+  was mounted, this assure enough clearance for the bent pin and solder it in place.
+- Assure that the pins of the module shielding are also soldered, then cover the top of 
+  the GT-8031F mdule with capton tape and dualside sticky tape on top of it, with that
+  in place it's time the mount the ESP32-c3 on top of the sticky tape, orient the usb
+  connect sideways so it can be used to flash the device.
+- Attach two wires from the bottom side of the pcb from pin 3 & 4 toe be routed to
+  pin 7 & 6 of the ESP32 - C3 (3 to 7 & 4 to 6)
+- The wire from the GT-8031F module are attached pin 3 to Rx and pin 4 to Tx
+- Attach wire from GND pin ESP32-C3 to GND of the system.
+- Attach diode SS14 with cathode to VBus pin of ESP32-C3 and wire from anode to then
+  +5V of the system (white fuse = +5V)
+- Check in the src/main.cpp your time offset to UTC time and adjust value +x/-x 
+- CHECK YOUR WORK and ASSURE is done correctly without any shorts !!
+- Attach USB cable, compile / flash your ESP32-C3, remove the USB cable.
+- Power up your GPSDO system and validate data to exist on all 4 uart pins.
+- It may take quite some time, up to an hour before the GPSDO has all the satellites
+  it need for proper fix, typically at least 4 are needed and the OSCX to be heated up.
+- The the ACT/ALM led starts with a fast flash ritme neaming your GSPO is locked agian.
 
 ## Build & flash
 
